@@ -1,83 +1,52 @@
 <p align="center">
-  <img src="varlik/logo_256.png" width="120" alt="Arama Masası">
+  <img src="varlik/logo_256.png" width="128" alt="Arama Masası">
 </p>
 
 <h1 align="center">Arama Masası</h1>
 
 <p align="center">
-Ürün adı yaz, arat, sonuçları Excel'e dök.<br>
-Taşınabilir Windows uygulaması. Kurulum yok.
+Dorse ve treyler ilanlarında fiyat araştırması.<br>
+Ürünü yaz, medyanı gör, listeyi Excel'e aktar.
 </p>
-
-<p align="center">
-  <a href="../../releases/latest"><b>⤓ Son sürümü indir</b></a>
-  &nbsp;·&nbsp;
-  <a href="KULLANIM.md">Kullanım rehberi</a>
-</p>
-
----
-
-## Kurulum
-
-`AramaMasasi.exe` dosyasını indir, istediğin klasöre koy, çift tıkla. Hepsi bu.
-
-Python, Docker ya da başka bir şey kurman gerekmez. Uygulama kendi klasöründe
-çalışır: ayarların `veri\` altına, çıktıların `Ciktilar\` altına yazılır.
-Klasörü USB belleğe kopyalarsan ayarların da gelir, silersen hiçbir iz kalmaz.
-Kayıt defterine ya da `AppData` altına hiçbir şey yazılmaz.
-
-> Windows SmartScreen "bilinmeyen yayıncı" uyarısı verebilir. İmzalama
-> sertifikası ücretli olduğu için exe imzasızdır. **Ek bilgi → Yine de çalıştır**
-> ile açarsın. Güvenmek istemezsen aşağıdaki SHA-256 özetiyle dosyayı doğrula.
-
-## Ne yapar
-
-Bir ürün adı yazarsın, uygulama ilan ve üretici sayfalarını gezer, eşleşen
-kayıtları tek bir tabloda toplar ve biçimli bir Excel dosyasına döker.
-
-Her kayıt aynı şemaya çevrilir, böylece farklı siteler yan yana karşılaştırılabilir:
-kaynak, başlık, yıl, durum, fiyat, TL karşılığı, özellikler, konum, bağlantı.
-
-TL / EUR / USD / GBP otomatik tanınır ve TCMB'nin günlük satış kuruyla TL'ye çevrilir.
 
 ![Ana pencere](varlik/ekran/ana_koyu.png)
 
-## Arama kaynağını sen seçersin
+## Ne yapar
 
-Uygulama hiçbir arama motoruyla birlikte gelmez, içinde hiçbir API anahtarı
-yoktur. Kaynağı kullanan kişi kendisi sağlar.
+`70 m3 akordiyon damper` yazarsın. Uygulama Autoline'ın ilgili kategorilerini
+okur, ilanları hacim, yıl, durum, fiyat, satıcı ve konumuyla listeler, yeni ve
+ikinci el için ayrı ayrı medyan çıkarır.
 
-| Kaynak | Ücretsiz sınır | Kredi kartı | Ne gerekir |
-|---|---|---|---|
-| **Site profilleri** | sınırsız | hayır | **Hiçbir şey.** Varsayılan kip |
-| SearXNG | sınırsız | hayır | Kendi sunucun (Docker) |
-| Serper | kayıtta 2.500 sorgu | hayır | serper.dev anahtarı |
-| Tavily | ayda 1.000 kredi | hayır | tavily.com anahtarı |
-| Anahtarsız | — | hayır | Bing/DuckDuckGo kazıma, güvenilmez |
+- **Süzgeçler anında çalışır.** Tarama bir kez yapılır; hacim payı, durum, kelime
+  ve marka süzgeçleri siteye yeniden gitmez.
+- **Yabancı ilanlar da yakalanır.** Akordiyon için accordion, damper için tipper,
+  hurda için scrap gibi karşılıklar kendiliğinden aranır.
+- **Kur çevrilir.** TL, EUR, USD ve GBP fiyatlar TCMB satış kuruyla çevrilir.
+- **Excel ekrandakini yazar.** Özet, ilan listesi ve grafik.
+- **İsteğe bağlı web araması.** SearXNG, Serper ya da Tavily hesabını sen verirsin.
 
-## Gizlilik
+## Kurulum
 
-Uygulama hiçbir kişisel veri içermez ve hiçbir yere göndermez. Girdiğin adres,
-anahtar ve ayarlar yalnızca kendi bilgisayarındaki `veri\` klasöründe durur.
-Aramalar doğrudan senin seçtiğin kaynağa gider, araya hiçbir sunucu girmez.
+`AramaMasasi.exe` dosyasını [sürümler sayfasından](https://github.com/demircigoksu/arama-masasi-surumler/releases/latest)
+indir, bir klasöre koy, çift tıkla. Windows 10 ya da 11 (64 bit) yeterli.
 
-Lisanslı sürümde yalnızca hesap doğrulaması ve cihaz özeti (geri çevrilemez
-bir karma) sunucuya gider.
+Exe imzasız olduğu için Windows SmartScreen uyarı gösterebilir: **Ek bilgi**,
+sonra **Yine de çalıştır**.
 
-## Neler çalışmaz
+Ayarların ve çıktıların exe'nin yanındaki `veri` ve `Ciktilar` klasörlerinde
+durur. Kayıt defterine bir şey yazılmaz.
 
-- **JavaScript ile yüklenen sayfalar.** Uygulama ham HTML okur.
-- **Bot koruması olan siteler** (Cloudflare vb.). sahibinden.com ve arabam.com
-  bu gruba giriyor.
-- **İlan sitelerinin kendi araması.** Denenen sitelerin hiçbiri düz HTTP
-  isteğine gerçek bir serbest metin araması dönmüyor.
+## Hesap
 
-## Nazik kullanım
+Uygulama hesapla açılır, hesabı yönetici verir. Lisans bilgisayara bağlıdır.
+Uygulama API anahtarı içermez; girdiğin anahtarlar bilgisayarından çıkmaz,
+yalnız ait olduğu arama servisine gider.
 
-İstekler arası bekleme değerini 0'a indirme. Kazıdığın sitenin `robots.txt`
-dosyasına ve kullanım şartlarına uy. Ticari veri toplamadan önce kaynak sitenin
-izin durumunu kontrol et.
+Ayrıntılı anlatım: [KULLANIM.md](KULLANIM.md)
 
----
+## Sınırlar
 
-Sorun ve istekler için [Issues](../../issues) sekmesini kullanabilirsin.
+- JavaScript ile yüklenen ve bot koruması olan siteler okunamaz
+  (sahibinden.com, arabam.com).
+- Özet yalnız fiyatını yazan ilanlardan çıkar. Az fiyatlı ilan varsa medyanı kesin
+  sayma, hacim payını artırıp örneği büyüt.
